@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="net.musecom.myshop.mapper.AddressMapper">
+<!-- 조회 -->
+<select id="addrFindAll" resultType="AddressDto">
+   SELECT * FROM user_address order by address_id DESC;
+</select>
+
+<!-- 등록 -->
+<insert id="addrInsert" 
+        parameterType="AddressDto">
+   INSERT INTO user_address 
+   (address1, address2, zipcode, recipient_name, recipient_phone, is_default, user_id)
+   VALUES
+   (#{address1}, #{address2}, #{zipcode}, #{recipientName}, #{recipientPhone}, #{isDefault}, #{userId})
+</insert>
+
+<!-- 수정 -->
+<update id="addrUpdate" parameterType="AddressDto">
+  UPDATE user_address SET 
+      address1 = #{address1} ,
+      address2 = #{address2} ,
+      zipcode = #{zipcode},
+      recipient_name = #{recipientName} ,
+      recipient_phone = #{recipientPhone} ,
+      is_default = #{isDefault} 
+  WHERE user_id = #{userId}     
+</update>      
+
+
+<!-- 삭제 -->
+<delete id="addrDelete" parameterType="Long">
+   DELETE FROM user_address WHERE address_id = #{addressId}
+</delete>
+
+</mapper>

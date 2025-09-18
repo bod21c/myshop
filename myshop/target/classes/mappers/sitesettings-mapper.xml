@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="net.musecom.myshop.mapper.SiteSettingsMapper">
+   <select id="findOne" resultType="SiteSettingsDto">
+      SELECT * FROM site_settings WHERE id = 1;
+   </select>
+   
+   <update id="editSite" parameterType="SiteSettingsDto">
+      UPDATE site_settings SET
+         sitetitle = #{sitetitle},
+         logo = #{logo},
+         favicon = #{favicon},
+         copyright = #{copyright},
+         webnumber = #{webnumber},
+         businessnumber = #{businessnumber},
+         comtitle = #{comtitle},
+         comname = #{comname},
+         comemail = #{comemail},
+         comphone = #{comphone},
+         comfax = #{comfax},
+         postcode = #{postcode},
+         addr = #{addr},
+         addr2 = #{addr2},
+         personalname = #{personalname},
+         personalemail = #{personalemail},
+         terms_use = #{termsUse},
+         personal_info = #{personalInfo}
+         WHERE
+         id = 1
+   </update>
+</mapper>

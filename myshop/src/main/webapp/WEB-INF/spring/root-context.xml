@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.3.xsd">
+		
+	<!--  루트에서 서비스/리포지토리 스캔 : Controller 제외 -->	
+    <context:component-scan base-package="net.musecom.myshop">
+       <context:exclude-filter type="annotation" expression="org.springframework.stereotype.Controller"/>
+       <context:exclude-filter type="annotation" expression="org.springframework.web.bind.annotation.RestController"/>
+    </context:component-scan>
+    
+    <!--  HikariCP DataSource -->
+    <bean id="dataSource" 
+          class="com.zaxxer.hikari.HikariDataSource" 
+          destroy-method="close">
+         <property name="jdbcUrl" value="jdbc:mysql://localhost:3306/myshop?useUnicode=true&amp;charEncoding=utf-8&amp;serverTimezone=Asia/Seoul" />
+         <property name="username" value="root" />
+         <property name="password" value="ocs6919da!" />
+         <property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
+         <property name="maximumPoolSize" value="10" />
+         <property name="minimumIdle" value="2" />
+         <property name="poolName" value="Hikari-Myshop" />
+    </bean> 
+    
+    <!--  MyBatis sessionFactory -->
+    <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+       <property name="dataSource" ref="dataSource" />
+       <!-- 전역설정 -->
+       <property name="configLocation" value="classpath:mybatis-config.xml" />
+       
+       <!-- DTO alias -->
+       <property name="typeAliasesPackage" value="net.musecom.myshop.dto" />
+       
+       <!-- 매퍼 경로 -->
+       <property name="mapperLocations" value="classpath*:mappers/*-mapper.xml" />
+    </bean>
+    
+    <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+       <property name="basePackage" value="net.musecom.myshop.mapper" />
+       <property name="sqlSessionFactoryBeanName" value="sqlSessionFactory" />
+    </bean>
+    
+    
+    
+    <!-- 매퍼스캔 -->
+    <bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+        <property name="dataSource" ref="dataSource" />
+    </bean>
+</beans>

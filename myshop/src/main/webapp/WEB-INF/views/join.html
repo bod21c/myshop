@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{include/layout}">
+<head>
+<meta charset="UTF-8">
+<title>회원가입</title>
+
+<!-- Remix Icon (소셜 아이콘용) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"/>
+
+</head>
+<body>
+  <div class="container py-5 join" layout:fragment="content">
+     <div class="row justify-content-center">
+     	<div class="text-center mb-4">
+     		<div class="brand h3 mb-1">MyShop 회원가입</div>
+     		<div class="text-muted">My SHOP은 회원제입니다. 지금 가입하세요.</div>
+     	</div>
+     </div>
+     
+     <div class="card p-4 p-md-5">
+        <!-- 소셜 가입 -->
+        <div class="mb-3 d-flex justify-content-center align-items-center flex-wrap">
+           <button type="button" 
+                   class="border py-2 m-2 btn btn-social btn-google">
+              <span class="mr-2">
+                  <i class="ri-google-fill"></i>
+                  Google로 회원가입
+              </span>        
+           </button>
+           <button type="button" 
+                   class="border py-2 m-2 btn btn-social btn-naver">
+              <span class="mr-2">
+                  <i class="ri-naver-fill mr-2"></i>
+                  Naver로 회원가입
+              </span>        
+           </button>
+           <button type="button" 
+                   class="border py-2 m-2 btn btn-social btn-kakao">
+              <span class="mr-2">
+                  <i class="ri-kakao-talk-fill"></i>
+                  kakao로 회원가입
+              </span>        
+           </button>
+        </div>
+        
+        <!-- 회원가입 -->
+        <form id="signupForm" novalidate method="post" th:action="@{/join}">
+            <!-- CSRF -->
+            <!-- 
+              <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            -->
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="username">아이디</label>
+                <input type="text" class="form-control" id="username" name="username"
+                       placeholder="영문으로 시작, 4~20자"
+                       required minlength="4" maxlength="20"
+                       pattern="^(?=.{4,20}$)(?![0-9])[A-Za-z][A-Za-z0-9_]*$">
+                <div class="invalid-feedback">
+                  아이디는 영문으로 시작해야 하며(첫 글자 숫자 불가), 영문/숫자/밑줄만 사용, 4~20자여야 합니다.
+                </div>
+                <small class="form-text text-muted">
+                  한글/특수문자 불가. 예: <code>wein_dev</code>
+                </small>
+              </div>
+              <div class="form-group col-md-6">
+                <label for="name">이름</label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="홍길동" required>
+                <div class="invalid-feedback">이름을 입력해주세요.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">이메일</label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required>
+              <div class="invalid-feedback">올바른 이메일 주소를 입력해주세요.</div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="password">비밀번호</label>
+                <div class="input-group">
+                <!-- 
+                  <input type="password" class="form-control" id="password" name="password"
+                         placeholder="6자 이상, 대/소문자+숫자+특수문자 포함"
+                         required minlength="6"
+                         pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^\\w\\s]).{6,}$">
+                -->
+                 <input type="password" class="form-control" id="password" name="password" />        
+                  <div class="input-group-append">
+                    <button class="btn btn-outline-secondary" type="button" id="togglePwd">보기</button>
+                  </div>
+                  <div class="invalid-feedback">
+                    6자 이상이며 대문자/소문자/숫자/특수문자를 각각 1개 이상 포함해야 합니다.
+                  </div>
+                </div>
+                <small class="form-text text-muted">예: <code>MyShop!23</code></small>
+              </div>
+              <div class="form-group col-md-6">
+                <label for="phone">휴대폰</label>
+                <input type="tel" class="form-control" id="phone" name="phone" placeholder="010-1234-5678">
+                <!-- 
+                <input type="tel" class="form-control" id="phone" name="phone" placeholder="010-1234-5678"
+                       inputmode="numeric" autocomplete="tel"
+                       pattern="^0\\d{1,2}-\\d{3,4}-\\d{4}$">
+                -->       
+                <div class="invalid-feedback">휴대폰 번호 형식(예: 010-1234-5678)을 확인해주세요.</div>
+              </div>
+            </div>
+
+
+
+
+            <!-- 주소 입력 체크박스 -->
+            <div class="custom-control custom-checkbox mb-2">
+              <input type="checkbox" name="useAddress" value="ok" class="custom-control-input" id="useAddress">
+              <label class="custom-control-label" for="useAddress">기본 배송 주소를 입력할게요</label>
+            </div>
+
+            <!-- 주소 폼 (checkbox 시 노출) -->
+            <div id="addressWrap" class="collapse">
+              <div class="form-row">
+                <div class="form-group col-md-4">
+                  <label for="zipcode">우편번호</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control" readonly id="zipcode" name="zipcode" placeholder="우편번호">
+                    <div class="input-group-append">
+                      <button class="btn btn-outline-secondary" type="button" id="btnZip">검색</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group col-md-8">
+                  <label for="address1">주소</label>
+                  <input type="text" readonly class="form-control" id="address1" name="address1" placeholder="기본 주소">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-8">
+                  <label for="address2">상세주소</label>
+                  <input type="text" class="form-control" id="address2" name="address2" placeholder="상세 주소">
+                </div>
+                <div class="form-group col-md-4">
+                  <label for="recipient_phone">수령인 연락처</label>
+                  <input type="tel" class="form-control" id="recipient_phone" name="recipient_phone" placeholder="010-0000-0000">
+                  <!-- 
+                  <input type="tel" class="form-control" id="recipient_phone" name="recipient_phone" placeholder="010-0000-0000"
+                         inputmode="numeric" autocomplete="tel"
+                         pattern="^0\\d{1,2}-\\d{3,4}-\\d{4}$">
+                   -->      
+                  <div class="invalid-feedback">연락처 형식을 확인해주세요.</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-8">
+                  <label for="recipient_name">수령인 이름</label>
+                  <input type="text" class="form-control" id="recipient_name" name="recipient_name" placeholder="수령인 이름">
+                </div>
+                <div class="form-group col-md-4 d-flex align-items-end">
+                  <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" checked id="is_default" name="is_default" value="on">
+                    <label class="custom-control-label" for="is_default">기본 배송지로 저장</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block mt-3" type="submit">회원가입</button>
+            <small class="d-block text-center text-muted mt-2">
+              가입 시 이용약관 및 개인정보처리방침에 동의하게 됩니다.
+            </small>
+          </form>
+        
+          <input type="hidden" id="pwdCheck" />
+        
+     </div>
+     
+  </div>
+
+
+  <th:block layout:fragment="script">
+  <!-- 다음 주소 api -->
+  <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+  
+  <!-- 전화번호 자동 하이픈 -->
+  <script th:src="@{/res/js/phone-hyphen.js}"></script>
+  
+  <script>
+    $(function(){
+    	const $form        = $('#signupForm');
+    	const $phone       = $("#phone");
+    	const $recipPhone  = $("#recipient_phone");
+    	const $useAddress  = $("#useAddress");
+    	const $addressWrap = $("#addressWrap");
+    	const $email       = $("#email");
+    	const $zipcode     = $("#zipcode");
+    	const $addr1       = $("#address1");
+    	const $addr2       = $("#address2");
+    	const $togglePwd   = $("#togglePwd");
+    	const $pwdCheck    = $("#pwdCheck");
+    	const $btnZip      = $("#btnZip");
+    	
+    	//전화번호 자동 하이픈
+    	if(typeof attachAutoHyphen === 'function') {
+    		attachAutoHyphen($phone[0], { syncTarget: $recipPhone[0]});
+    		attachAutoHyphen($recipPhone[0]);
+    	}
+    	
+    	//주소입력 토글
+    	$useAddress.on('change', function(){
+    	   if($(this).is(':checked')){
+    		  $addressWrap.show();
+    		  //만약 수령인 전화번호가 비어있으면 다시 동기화
+    		  if(!$recipPhone.val()){
+    			  $recipPhone.val($phone.val());
+    		  }
+    	   }else{
+    		  $addressWrap.hide(); 
+    	   }	
+    	});
+    	
+    	//비밀번호 보기
+    	$togglePwd.on("click", function(){
+    	   $pwdCheck.val("ok");
+    	   const $pwd = $("#password");	
+    	   const nextType = $pwd.attr('type') === 'password' ? 'text' : 'password';
+    	   $pwd.attr('type', nextType);
+    	   $(this).text(nextType === 'password' ? '보기' : '숨기기');
+    	});
+    	
+    	//폼검증
+    	$form.on("submit", function(e){
+    	   //이메일 체크
+    	   const email = $email.val().trim();
+    	   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+           $email[0].setCustomValidity(emailOk?'':'이메일 형식이 올바르지 않습니다.');    	   
+    	
+    	   //주소 블럭이 열려 있을 경우 주소 검증
+    	   if($useAddress.is(":checked")) {
+    		   
+    		   $zipcode[0].setCustomValidity($zipcode.val().trim()?'':'우편번호를 입력하세요.');
+    		   $addr2[0].setCustomValidity($addr2.val().trim()?'':'상세 주소를 입력하세요.');
+    	   }else{
+    		   $.each(['#zipcode', '#addr1', '#addr2', '#recipient_name', '#recipient_phone'], function(_, sel){
+    			   const el = $(sel)[0];
+    			   if(el) el.setCustomValidity('');
+    		   });
+    	   }
+           
+    	   //HTML5 표준 검증 결과 체크
+    	   if(!$form[0].checkValidity()){
+    		   e.preventDefault();
+    		   e.stopPropagation();
+    	   }
+    	   $form.addClass("was-validated");
+    	   
+    	});
+    	
+    	//다음 우편번호
+    	$btnZip.on("click", function(){
+    		new daum.Postcode({
+    		   oncomplete: function(data) {
+    			  let addr = (data.userSelectedType=='R') ? 
+    					        data.roadAddress : data.jibunAddress;
+    			  $zipcode.val(data.zonecode);
+    			  $addr1.val(addr);
+    			  $addr2.trigger('focus');
+    		   }	
+    		}).open();
+    	});
+    	
+    });
+  </script>
+  </th:block>
+
+</body>
+</html>

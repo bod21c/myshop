@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{include/layout}">
+<head>
+  <meta charset="UTF-8">
+  <title>로그인</title>
+</head>
+<body>
+<div class="container py-5 login" layout:fragment="content">
+     <div class="row justify-content-center">
+     	<div class="text-center mb-4">
+     		<div class="brand h3 mb-1">MyShop 로그인</div>
+     		<div class="text-muted">My SHOP은 회원제입니다. 지금 로그인하세요.</div>
+     	</div>
+     </div>
+     
+     <div class="offset-2 col-8 card p-5 p-md-5">
+         <!-- 소셜 가입 -->
+        <div class="mb-3 d-flex justify-content-center align-items-center flex-wrap">
+           <button type="button" 
+                   class="border py-2 m-2 btn btn-social btn-google">
+              <span class="mr-2">
+                  <i class="ri-google-fill"></i>
+                  Google로 로그인
+              </span>        
+           </button>
+           <button type="button" 
+                   class="border py-2 m-2 btn btn-social btn-naver">
+              <span class="mr-2">
+                  <i class="ri-naver-fill mr-2"></i>
+                  Naver로 로그인
+              </span>        
+           </button>
+           <button type="button" 
+                   class="border py-2 m-2 btn btn-social btn-kakao">
+              <span class="mr-2">
+                  <i class="ri-kakao-talk-fill"></i>
+                  kakao로 로그인
+              </span>        
+           </button>
+        </div>
+        
+        <!-- 상태 메시지 -->
+        <div th:if="${param.error}" class="alert alert-danger alert-dismissble fade show" role="alert">
+           아이디 또는 비밀번호가 틀렸습니다.
+           <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+           </button>
+        </div>
+  
+        <div th:if="${param.logout}" class="alert alert-warning alert-dismissble fade show" role="alert">
+           정상적으로 로그아웃 되었습니다.
+           <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+           </button>
+        </div>
+        
+        <div th:if="${param.joined}" class="alert alert-success alert-dismissble fade show" role="alert">
+           회원가입을 축하 합니다. 지금 로그인 하세요.
+           <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+           </button>
+        </div>
+        
+        <!-- 로그인 폼 -->
+        <form th:action="@{/login}" id="loginform" method="post" class="needs-validation p-5" novalidate>
+          <div class="mb-3">
+             <label for="username" class="form-label">아이디</label> 
+             <input type="text" class="form-control" 
+                    id="username" name="username"
+                    placeholder="아이디" required />
+             <div class="invalid-feedback">아이디를 입력하세요.</div>       
+          </div>
+          
+          <div class="mb-3 pass">
+             <label for="password" class="form-label">비밀번호</label> 
+             <input type="password" class="form-control" 
+                    id="password" name="password"
+                    placeholder="비밀번호" required />
+             <button type="button" class="btn btn-default viewpass">
+                 <i class="ri-eye-line"></i>
+             </button>       
+             <div class="invalid-feedback">비밀번호를 입력하세요.</div>           
+          </div>     
+          
+          <div class="d-flex justify-content-between align-items-center mb-3">
+             <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="rememberMe" name="remember-me">
+                <label class="form-check-label" for="rememberMe">로그인 상태 유지</label>
+             </div>
+             <a th:href="@{/member/find}" class="small text-muted">아이디/비밀번호 찾기</a>
+          </div>
+          
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+          
+          <div class="row mt-5">
+             <div class="col-6"><button type="reset" class="btn btn-warning btn-block">취소</button></div>
+             <div class="col-6"><button type="submit" class="btn btn-primary btn-block">로그인</button></div>
+          </div>
+          
+        </form>
+        <!-- 회원가입 -->
+        <div class="text-center mt-4">
+           <span class="text-muted">아직 계정이 없으신가요?</span>
+           <strong><a th:href="@{/join}" class="ml-1">회원가입</a></strong>
+        </div>
+     </div>
+     
+  </div>
+  
+  <th:block layout:fragment="script">
+	  <!-- (선택) 폼 검증/소셜 버튼 핸들러: 필요 시 사용 -->
+	  <script>
+	   $(function(){
+		  $("#password").focus(function(){
+			  $(".viewpass").show();			  
+		  });
+		  /*
+		  $("#password").blur(function(){
+			  $(".viewpass").hide();
+		  });
+		  */
+		  $(document).on("click", ".viewpass", function(){
+			  let passInput = $("#password");
+			  if(passInput.attr("type") === "password") {
+				  passInput.attr("type", "text");
+			  }else{
+				  passInput.attr("type", "password"); 
+			  }
+		  });
+		  
+		  $("#loginform").submit(function(e){
+			  
+			  if($("#username").val() === ""){
+				 alert("아이디를 입력하세요."); 
+				 e.preventDefault();
+				 return;
+			  }
+			  if($("#password").val() === ""){
+				  alert("비밀번호를 입력하세요.");
+				  e.preventDefault();
+				  return;
+			  }
+		  });	  
+	   });	  
+	  </script>
+  </th:block>
+</body>
+</html>

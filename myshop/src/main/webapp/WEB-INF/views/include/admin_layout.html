@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko" 
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layou="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+<meta charset="UTF-8">
+<title layout:title-pattern="$LAYOUT_TITLE | $CONTENT_TITLE">My SHOP 관리자 모드</title>
+   <link rel="icon" th:href="@{/res/images/logo.png}">
+   <link rel="stylesheet" th:href="@{/res/css/fonts.css}">
+   <link rel="stylesheet" th:href="@{/res/css/animate.min.css}">
+   <link rel="stylesheet" th:href="@{/res/css/all.css}">
+   <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css}">
+   <link rel="stylesheet" th:href="@{/res/css/bootstrap.min.css}">
+   <link rel="stylesheet" th:href="@{/res/css/admin.css}">
+   <script th:src="@{/res/js/jquery-1.12.4.min.js}"></script>
+   <script th:src="@{/res/js/jquery.easing.min.js}"></script>
+   <script th:src="@{/res/js/popper.min.js}"></script>
+   <script th:src="@{/res/js/bootstrap.min.js}"></script>
+</head>
+<body id="page-top">
+   <!-- 헤더 -->
+      <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-gradient-black sidebar sidebar-dark accordion" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" 
+               href="index.jsp">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-laugh-wink"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">MySHOP <sup>ADMIN</sup></div>
+            </a>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider my-0">
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                쇼핑몰 관리
+            </div>
+
+            <!-- Nav Item - Site Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseSite"
+                    aria-expanded="true" aria-controls="collapseSite">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>사이트관리</span>
+                </a>
+                <div id="collapseSite" class="collapse" aria-labelledby="headingSite" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">사이트관리:</h6>
+                        <a class="collapse-item" th:href="@{/admin/site}">화면관리</a>
+                        <a class="collapse-item" th:href="@{/admin/popup}">팝업관리</a>
+                        <a class="collapse-item" th:href="@{/admin/policy}">정책관리</a>
+                        <a class="collapse-item" th:href="@{/admin/pg}">PG사관리</a>
+                        <a class="collapse-item" th:href="@{/admin/parcel}">택배사관리</a>
+                        <a class="collapse-item" th:href="@{/admin/bank}">통장관리</a>
+                        <a class="collapse-item" th:href="@{/admin/faq}">FAQ관리</a>
+                        <a class="collapse-item" th:href="@{/admin/customer}">고객센터관리</a>
+                        <a class="collapse-item" th:href="@{/admin/announce}">공지사항관리</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - Banner Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBanner"
+                    aria-expanded="true" aria-controls="collapseBanner">
+                    <i class="fas fa-fw fa-wrench"></i>
+                    <span>배너관리</span>
+                </a>
+                <div id="collapseBanner" class="collapse" aria-labelledby="headingBanner"
+                    data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">배너관리:</h6>
+                        <a class="collapse-item" href="Banner-color.html">메인배너</a>
+                        <a class="collapse-item" href="Banner-border.html">Borders</a>
+                        <a class="collapse-item" href="Banner-animation.html">Animations</a>
+                        <a class="collapse-item" href="Banner-other.html">Other</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                상품
+            </div>
+
+            <!-- Nav Item - Products Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProducts"
+                    aria-expanded="true" aria-controls="collapseProducts">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>상품관리</span>
+                </a>
+                <div id="collapseProducts" class="collapse" aria-labelledby="headingProducts" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">상품관리:</h6>
+                        <a class="collapse-item" href="login.html">카테고리관리</a>
+                        <a class="collapse-item" href="register.html">사이즈관리</a>
+                        <a class="collapse-item" href="forgot-password.html">상품등록</a>
+                        <a class="collapse-item" href="forgot-password.html">상품목록</a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Nav Item - 주문관리 -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseOrder"
+                    aria-expanded="true" aria-controls="collapseOrder">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>주문관리</span>
+                </a>
+                <div id="collapseOrder" class="collapse" aria-labelledby="headingOrder" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">주문관리:</h6>
+                        <a class="collapse-item" href="login.html">주문관리</a>
+                        <a class="collapse-item" href="register.html">주문취소관리</a>
+                        <a class="collapse-item" href="forgot-password.html">교환관리</a>
+                        <a class="collapse-item" href="forgot-password.html">환불관리</a>
+                    </div>
+                </div>
+            </li>
+          
+          <!-- Nav Item - 회원관리 -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMember"
+                    aria-expanded="true" aria-controls="collapseMember">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>회원관리</span>
+                </a>
+                <div id="collapseMember" class="collapse" aria-labelledby="headingMember" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">회원관리:</h6>
+                        <a class="collapse-item" href="login.html">회원관리</a>
+                        <a class="collapse-item" href="register.html">탈퇴회원관리</a>
+                        <a class="collapse-item" href="forgot-password.html">메일링관리</a>
+                        <a class="collapse-item" href="forgot-password.html">대량메일 발송</a>
+                        <a class="collapse-item" href="forgot-password.html">SMS관리</a>
+                    </div>
+                </div>
+            </li>
+            <!-- Divider -->
+            <hr class="sidebar-divider d-none d-md-block">
+          <!-- Nav Item - 게시판관리 -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBoard"
+                    aria-expanded="true" aria-controls="collapseBoard">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>게시판관리</span>
+                </a>
+                <div id="collapseBoard" class="collapse" aria-labelledby="headingBoard" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">게시판관리:</h6>
+                        <a class="collapse-item" href="login.html">공지사항관리</a>
+                        <a class="collapse-item" href="register.html">리뷰관리</a>
+                        <a class="collapse-item" href="forgot-password.html">FAQ관리</a>
+                        <a class="collapse-item" href="forgot-password.html">상품문의관리</a>
+                        <a class="collapse-item" href="forgot-password.html">1:1문의관리</a>
+                    </div>
+                </div>
+            </li>
+
+          <hr class="sidebar-divider d-none d-md-block">
+          <!-- Nav Item - 통계관리 -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseStatistics"
+                    aria-expanded="true" aria-controls="collapseStatistics">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>통계관리</span>
+                </a>
+                <div id="collapseStatistics" class="collapse" aria-labelledby="headingStatistics" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">통계관리:</h6>
+                        <a class="collapse-item" href="login.html">방문자 수</a>
+                        <a class="collapse-item" href="register.html">페이지 뷰</a>
+                        <a class="collapse-item" href="forgot-password.html">회원 수</a>
+                        <a class="collapse-item" href="forgot-password.html">카테고리 조회수</a>
+                        <a class="collapse-item" href="forgot-password.html">판매순위</a>
+                        <a class="collapse-item" href="forgot-password.html">포인트순위</a>
+                        <a class="collapse-item" href="forgot-password.html">탈퇴사유</a>
+                    </div>
+                </div>
+            </li>
+
+        <!-- End of Sidebar -->
+            <hr class="sidebar-divider d-none d-md-block">
+
+            <!-- Sidebar Toggler (Sidebar) -->
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+
+        </ul>
+       <div id="content-wrapper" class="d-flex flex-column"> 
+       
+       <!--  헤더 -->
+        <!-- Main Content -->
+            <div id="content">
+                <!-- Topbar -->
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <!-- 모바일 용 햄버거 버튼 -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <!-- 검색 -->
+                    <form
+                        class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..."
+                                aria-label="Search" aria-describedby="basic-addon2">
+                            <div class="input-group-append">
+                                <button class="btn btn-dark" type="button">
+                                    <i class="fas fa-search fa-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                   <!-- 고객문의 , 로그아웃 -->
+                   <th th:insert="~{admin/include/chat :: chat}"></th>
+                </nav>
+                <!-- End of Topbar -->
+       
+       <!-- /헤더 -->
+       
+       
+           <main layout:fragment="content"></main>
+           </div> <!--  end Main content -->
+        
+           <th:block layout:fragment="script"></th:block> 
+        
+           <!-- Footer -->
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; MYSHOP 2025</span>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
+
+    </div>
+    <!-- End of Page Wrapper -->
+
+    <!-- Scroll to Top Button-->
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- Logout Modal-->
+    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                    <a class="btn btn-primary" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+   <script th:src="@{/res/js/admin_script.js}"></script>
+</html>
+</body>
+</html>

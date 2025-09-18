@@ -1,0 +1,144 @@
+<!-- order -->
+                                    <!-- 주문관리 통계 카드들 -->
+                                    <th th:fragment="order">
+                                    <div class="row" id="orderStatusCards">
+
+                                    <!-- 입금대기 -->
+                                    <div class="col-xl-3 col-md-6 mb-4">
+                                        <div class="card border-left-warning shadow h-100 py-2">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">입금대기</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">12</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-coins fa-2x text-gray-300"></i>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 결제완료 -->
+                                    <div class="col-xl-3 col-md-6 mb-4">
+                                        <div class="card border-left-success shadow h-100 py-2">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">결제완료</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">45</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-credit-card fa-2x text-gray-300"></i>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 상품준비중 -->
+                                    <div class="col-xl-3 col-md-6 mb-4">
+                                        <div class="card border-left-info shadow h-100 py-2">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">상품준비중</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-box-open fa-2x text-gray-300"></i>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 배송중 -->
+                                    <div class="col-xl-3 col-md-6 mb-4">
+                                        <div class="card border-left-primary shadow h-100 py-2">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">배송중</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">27</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-truck fa-2x text-gray-300"></i>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 배송완료 -->
+                                    <div class="col-xl-3 col-md-6 mb-4">
+                                        <div class="card border-left-dark shadow h-100 py-2">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-dark text-uppercase mb-1">배송완료</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">40</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-clipboard-check fa-2x text-gray-300"></i>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 구매확정 -->
+                                    <div class="col-xl-3 col-md-6 mb-4">
+                                        <div class="card border-left-success shadow h-100 py-2">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">구매확정</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">33</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-handshake fa-2x text-gray-300"></i>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 환불 접수 -->
+                                    <div class="col-xl-3 col-md-6 mb-4">
+                                        <div class="card border-left-danger shadow h-100 py-2">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">환불 접수</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">5</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-undo-alt fa-2x text-gray-300"></i>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 교환접수 -->
+                                    <div class="col-xl-3 col-md-6 mb-4">
+                                        <div class="card border-left-warning shadow h-100 py-2">
+                                        <div class="card-body">
+                                            <div class="row no-gutters align-items-center">
+                                            <div class="col mr-2">
+                                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">교환접수</div>
+                                                <div class="h5 mb-0 font-weight-bold text-gray-800">3</div>
+                                            </div>
+                                            <div class="col-auto">
+                                                <i class="fas fa-exchange-alt fa-2x text-gray-300"></i>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+
+                                    </div>
+                               </th>
+                                <!-- /order -->

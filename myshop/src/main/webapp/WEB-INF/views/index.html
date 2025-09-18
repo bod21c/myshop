@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{include/layout}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+  <main class="container my-5" layout:fragment="content">
+  
+     <div>
+     
+         <div>
+        <!-- 로그인 된 경우 -->
+        <div sec:authorize="isAuthenticated()">
+          <h3><strong sec:authentication="name"></strong> 님 환영합니다.</h3>
+          
+          <div sec:authorize="hasRole('ADMIN')">
+             <a th:href="@{/admin}">관리자 페이지</a>
+          </div>
+
+          <form th:action="@{/logout}" method="post">
+              <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+              <button type="submit" class="btn btn-danger">로그아웃</button>                     
+          </form>
+        </div>
+     
+        <!-- 로그인 안된 경우 -->
+        <div sec:authorize="isAnonymous()">
+           <a th:href="@{/login}">로그인</a>
+        </div>
+     </div>
+  
+  
+     <h1 th:text="${msg}">메시지</h1>
+     <section>쇼핑몰 메일</section>
+     
+  </main>
+</body>
+</html>

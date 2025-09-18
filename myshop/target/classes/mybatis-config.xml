@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+  <settings>
+     <setting name="mapUnderscoreToCamelCase" value="true" />
+     <setting name="jdbcTypeForNull" value="NULL" />
+  </settings>
+  
+  <typeAliases>
+     <typeAlias type="net.musecom.myshop.dto.UsersDto" alias="UsersDto"/>
+     <typeAlias type="net.musecom.myshop.dto.AddressDto" alias="AddressDto"/>
+     <typeAlias type="net.musecom.myshop.dto.SiteSettingsDto" alias="SiteSettingsDto"/>
+     <typeAlias type="net.musecom.myshop.dto.PopupDto" alias="PopupDto"/>
+  </typeAliases>
+  
+</configuration>

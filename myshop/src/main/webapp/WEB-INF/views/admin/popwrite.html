@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{include/admin_layout}">
+<head>
+<meta charset="UTF-8">
+<title>팝업창 생성</title>
+
+<!-- Remix Icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"/>
+
+</head>
+<body>
+  <div class="container py-5 join" layout:fragment="content">
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs4.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs4.min.js"></script>
+  
+     <div class="row justify-content-center">
+     	<div class="text-center mb-4">
+     		<div class="brand h3 mb-1">팝업창 생성</div>
+     	</div>
+     </div>
+     
+     <div class="card p-4 p-md-5">
+                
+       <form id="popupForm" novalidate method="post" th:action="@{/admin/popwrite}">
+            <!-- CSRF -->
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <div class="form-row">
+	              <div class="form-group col-md-12">
+	                <label for="title">팝업창이름</label>
+	                <input type="text" class="form-control" id="title" name="title"
+	                       placeholder="팝업창 이름">    
+	              </div>
+	              <div class="form-group col-md-6">
+	                <label for="pwidth">가로크기 (단위 px)</label>
+	                <input type="number" class="form-control" id="pwidth" name="pwidth" placeholder="가로크기" required>
+	                <div class="invalid-feedback">가로크기를 입력해주세요.</div>
+	              </div>
+	              <div class="form-group col-md-6">
+	                <label for="pheight">세로크기 (단위 px)</label>
+	                <input type="number" class="form-control" id="pheight" name="pheight" placeholder="세로크기" required>
+	                <div class="invalid-feedback">세로크기를 입력해주세요.</div>
+	              </div>
+	              <div class="form-group col-md-6">
+	                <label for="ptop">위에서 부터 위치 (단위 px or center)</label>
+	                <input type="text" class="form-control" id="ptop" name="ptop" placeholder="top위치">
+	              </div>
+	              <div class="form-group col-md-6">
+	                <label for="pleft">왼쪽에서 부터 위치 (단위 px or center)</label>
+	                <input type="text" class="form-control" id="pleft" name="pleft" placeholder="left위치">
+	              </div>	              
+            </div>
+
+            <div class="form-group">
+              <label for="pcontent">팝업창내용</label>
+              <textarea 
+                  class="form-control" 
+                  id="pcontent" 
+                  name="content" required></textarea>
+              <div class="invalid-feedback">팝업창 내용을 입력하세요.</div>
+            </div>
+
+            <button class="btn btn-primary btn-block mt-3" type="submit">회원가입</button>
+
+          </form>
+        
+         
+     </div>
+     
+  </div>
+
+
+  <th:block layout:fragment="script">
+	  <script>
+	    $(function(){
+	    	
+	    	const $sn = $('#pcontent');
+	    	const csrToken = $('input[name="_csrf"]').val();
+	    	const csrName = $('input[name="_csrf"]').attr('name');
+	    	
+	    	$("#pcontent").summernote({
+	    		tabsize: 2,
+	    		height: 300,
+	    		lang: 'ko-KR',
+	    		callbacks: {
+	    			//업로드
+	    			onImageUpload: function(files){
+	    				[...files].forEach(file => uploadImage(file));
+	    			},
+	    			//삭제
+	    			onImageDelete: function($target){
+	    				const src = $target.attr('src');
+	    				if(!src) return;
+	    				deleteImage(src);
+	    			}
+	    		}
+	    	});
+	    });
+	    
+	    //파일업로드 함수
+	    function uploadImage(file){
+	    	
+	    	const csrToken = $('input[name="_csrf"]').val();
+	    	const csrName = $('input[name="_csrf"]').attr('name');
+	    	
+	    	const formData = new FormData();
+	    	formData.append('file', file);
+	    	formData.append([csrName], csrToken);
+	    	$.ajax({
+		    	url:'/myshop/admin/ajaxupload',
+		    	type:'POST',
+		    	data: formData,
+		    	processData: false,
+		    	contentType: false,
+		    	success: function(res) {
+		    		//res에 응답 문자열 
+		    		$("#pcontent").summernote('insertImage', res);
+		    	},
+		    	error: function(xhr){
+		    		alert('업로드중 오류가 발생했습니다. ' + xhr.status);
+		    	}
+	    	});
+	    }
+	    
+	    //파일 삭제 함수
+	    function deleteImage(src) {
+	    	const csrToken = $('input[name="_csrf"]').val();
+	    	const csrName = $('input[name="_csrf"]').attr('name');
+	    	const formData = new FormData();
+	    	formData.append('src', src);
+	    	formData.append([csrName], csrToken);
+	    	
+	    	$.ajax({
+	    		url: '/myshop/admin/ajaxdelete',
+	    		type: 'post',
+		    	data: formData,
+		    	processData: false,
+		    	contentType: false,
+		    	success: function(res) {
+		    		if(res != 1){
+		    		  alert("이미지 삭제에 실패했습니다.");
+		    	    }
+		    	},
+		    	error: function(xhr){
+		    		alert('이미지 삭제중 오류가 발생했습니다. ' + xhr.status);
+		    	}
+	    	});
+	    }
+	  </script>
+  </th:block>
+
+</body>
+</html>

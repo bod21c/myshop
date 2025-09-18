@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{include/admin_layout}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+  <div id="content-fluid" class="m-5" layout:fragment="content">
+  <link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs4.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs4.min.js"></script>
+  
+     <h1 class="text-center my-5">
+        쇼핑몰 기본 설정 관리
+     </h1>
+     <form class="config-site row p-5" name="sitesetting" 
+           th:action="@{/admin/site(_csrf=${_csrf.token})}" method="post"
+           enctype="multipart/form-data">
+                
+                
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="siteTitle" 
+                  class="text-right col-form-label">홈페이지 제목</label>
+           <div class="col-inline-input">
+              <input type="text" 
+                    name="sitetitle" 
+                    class="form-control" 
+                    id="siteTitle" 
+                    th:value="${site.sitetitle}"/>  
+           </div>       
+        </div>
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="siteTitle" 
+                  class="text-right col-form-label">홈페이지로고</label>
+           <div class="col-inline-input position-relative">
+              <input type="file" name="newlogo" class="form-control-file" id="logo" />  
+              <input type="hidden" name="logo" th:value="${site.logo}" />
+              <img th:if="${site.logo}"
+                   th:src="@{'/res/upload'+${site.logo}}" 
+                   style="width:30px; height:auto; position:absolute; top:0; right:5px;" />
+           </div>       
+        </div>
+        
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="siteTitle" 
+                  class="text-right col-form-label">favicon</label>
+           <div class="col-inline-input position-relative">
+              <input type="file" name="newfavicon" 
+                     class="form-control-file" id="favicon"/>
+              <input type="hidden" name="favicon" th:value="${site.favicon}" />         
+                 <img th:if="${site.favicon}"
+                   th:src="@{'/res/upload'+${site.favicon}}" 
+                   style="width:30px; height:auto; position:absolute; top:0; right:5px;" />
+           </div>       
+        </div>
+
+       <div class="form-group row col-md-6 col-sm-12">
+           <label for="copyright" 
+                  class="text-right col-form-label">copyright</label>
+           <div class="col-inline-input">
+              <input type="text" name="copyright" class="form-control" id="copyright" placeholder="copyright" 
+               th:value="${site.copyright} "/>  
+           </div>       
+        </div>
+        
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="webnumber" 
+                  class="text-right col-form-label">통신판매업번호</label>
+           <div class="col-inline-input">
+              <input type="text" class="form-control" id="webnumber" 
+                     name="webnumber" placeholder="통신판매업번호" 
+                     th:value="${site.webnumber}"/>  
+           </div>       
+        </div>
+        
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="businessnumber" 
+                  class="text-right col-form-label">사업자등록번호</label>
+           <div class="col-inline-input">
+              <input type="text" class="form-control" name="businessnumber" 
+                    id="businessnumber" placeholder="사업자등록번호" th:value="${site.businessnumber}"/>  
+              
+           </div>       
+        </div>
+        
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="comtitle" 
+                  class="text-right col-form-label">회사명</label>
+           <div class="col-inline-input">
+              <input type="text" class="form-control" 
+                     id="comtitle" name="comtitle"
+                     placeholder="회사명" th:value="${site.comtitle}"/>  
+           </div>       
+        </div>
+        
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="comname" 
+                  class="text-right col-form-label">대표이름</label>
+           <div class="col-inline-input">
+              <input type="text" class="form-control" 
+                     id="comname" name="comname" 
+                     th:value="${site.comname}" placeholder="대표자 이름" />  
+           </div>       
+        </div>
+        
+        
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="comemail" 
+                  class="text-right col-form-label">대표이메일</label>
+           <div class="col-inline-input">
+              <input type="text" class="form-control" 
+                     id="comemail" name="comemail" 
+                     th:value="${site.comemail}" placeholder="대표 이메일" />  
+           </div>       
+        </div>
+        
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="comphone" 
+                  class="text-right col-form-label">대표전화번호</label>
+           <div class="col-inline-input">
+              <input type="text" class="form-control" 
+                     id="comphone" name="comphone" 
+                     th:value="${site.comphone}" placeholder="대표전화번호" />  
+           </div>       
+        </div>
+        
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="comfax" 
+                  class="text-right col-form-label">대표FAX번호</label>
+           <div class="col-inline-input">
+              <input type="text" class="form-control" 
+                     id="comfax" name="comfax" 
+                     th:value="${site.comfax}" placeholder="대표팩스번호" />  
+           </div>       
+        </div>
+        <div class="form-group row col-md-6 col-sm-12">
+          <div class="text-right col-form-label">
+             <button type="submit" class="btn btn-dark btn-lg px-5">수정</button>
+          </div>
+        </div>
+        
+        <div class="col-md-4 mb-3 mb-sm-3 mt-5 row">
+            <label for="postcode" class="text-right col-form-label">우편번호</label>
+            <div class="col-inline-input">
+               <input type="text" class="form-control" id="postcode" name='postcode' 
+                      th:value="${site.postcode}" placeholder="우편번호" readonly> 
+            </div>
+        </div>
+        <div class="col-md-8 mb-3 mt-5 row">
+            <label for="addr1" class="text-right col-form-label">주소</label>
+            <div class="col-inline-input">
+                <input type="text" class="form-control" 
+                id="addr1" name="addr" 
+                readonly th:value="${site.addr}" placeholder="주소" />
+            </div> 
+        </div>
+        
+        
+        <div class="col-md-4 mb-3 mb-sm-3 mt-5 row">
+            <label for="postcode" class="text-right col-form-label"></label>
+            <div class="col-inline-input">  
+            </div>
+        </div>       
+        <div class="col-md-8 mb-3 row">
+           <div class="col-form-label"></div>
+           <div class="col-inline-input">
+              <input type="text" class="form-control" id="addr2" 
+                     name="addr2" th:value="${site.addr2}" placeholder="상세주소" />  
+           </div>  
+        </div>
+        
+
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="personalname" 
+                  class="text-right col-form-label">개인정보책임자이름</label>
+           <div class="col-inline-input">
+              <input type="text" class="form-control" id="personalname" 
+              name="personalname" th:value="${site.personalname}" placeholder="개인정보 책임자" />  
+           </div>       
+        </div>
+        
+        
+        <div class="form-group row col-md-6 col-sm-12">
+           <label for="personalemail" 
+                  class="text-right col-form-label">개인정보책임자이메일</label>
+           <div class="col-inline-input">
+              <input type="text" class="form-control" 
+                     name="personalemail" id="personalemail" 
+                     th:value="${site.personalemail}" placeholder="개인정보책임자이메일" />  
+           </div>     
+        </div>
+        
+        <div class="form-group row col-md-12 col-sm-12">
+           <label for="terms_use" 
+                  class="text-right col-form-label">이용약관</label>
+           <div class="col-inline-input pr-3">
+               <textarea class="form-control" id="terms_use" 
+                         name="termsUse" placeholder="이용약관"
+                         th:text="${site.termsUse}"
+                         style="height:300px"></textarea>
+           </div>       
+        </div>
+        
+         <div class="form-group row col-md-12 col-sm-12">
+           <label for="personal_info" 
+                  class="text-right col-form-label">개인정보처리방침</label>
+           <div class="col-inline-input pr-3">
+               <textarea class="form-control" id="personal_info" 
+                         name="personalInfo" placeholder="이용약관"
+                         th:text="${site.personalInfo}"
+                         style="height:300px"></textarea>
+           </div>       
+        </div>       
+        
+        <div class="form-group col-md-12 text-center my-5">
+            <button type="submit" class="btn btn-dark btn-lg px-5">수정</button>
+        </div>
+
+     </form>
+  </div>
+  <th:block layout:fragment="script">
+    <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+    <script>
+      $(function(){
+    	  $("#postcode").on("click", function(){
+    		  execDaumPostcode(); 
+    	  });   	
+    	  
+    	  $("#terms_use, #personal_info").summernote({
+    		  tabsize: 2,
+    		  height: 300
+    	  });
+       });
+      
+      function execDaumPostcode() {
+          new daum.Postcode({
+              oncomplete: function(data) {
+                  var addr = ''; // 주소 변수
+                  var extraAddr = ''; // 참고항목 변수
+
+                  if (data.userSelectedType === 'R') { // 사용자가 도로명 주소를 선택했을 경우
+                      addr = data.roadAddress;
+                  } else { // 사용자가 지번 주소를 선택했을 경우(J)
+                      addr = data.jibunAddress;
+                  }
+                
+                  // 우편번호와 주소 정보를 해당 필드에 넣는다.
+                  $("#postcode").val(data.zonecode);
+                  $("#addr1").val(addr);
+                  $("#addr2").focus();
+             }
+          }).open();
+      }
+      
+    </script>
+  </th:block>
+</body>
+</html>
